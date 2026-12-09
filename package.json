@@ -65,7 +65,7 @@
     "vue": "^3.4.0"
   },
   "dependencies": {
-    "@farfarfun-ui/utils": "^0.1.3"
+    "@farfarfun-ui/utils": "^0.1.4"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
