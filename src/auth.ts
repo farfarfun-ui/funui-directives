@@ -1,4 +1,11 @@
-import type { Directive, DirectiveBinding } from "vue";
+import {
+  defineComponent,
+  Fragment,
+  h,
+  type Component,
+  type Directive,
+  type DirectiveBinding
+} from "vue";
 
 export type AuthValue = string | Array<string>;
 export type AuthChecker = (value: AuthValue) => boolean;
@@ -20,4 +27,26 @@ export function createAuthDirective(
       }
     }
   };
+}
+
+/** 创建权限包装组件工厂：当 hasAuth(props.value) 为 true 时渲染默认插槽 */
+export function createAuthComponent(
+  hasAuth: AuthChecker,
+  name = "Auth"
+): Component {
+  return defineComponent({
+    name,
+    props: {
+      value: {
+        type: [String, Array] as any,
+        default: () => []
+      }
+    },
+    setup(props, { slots }) {
+      return () => {
+        if (!slots.default) return null;
+        return hasAuth(props.value) ? h(Fragment, null, slots.default()) : null;
+      };
+    }
+  });
 }

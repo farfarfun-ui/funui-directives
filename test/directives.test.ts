@@ -2,6 +2,7 @@ import { mount } from "@vue/test-utils";
 import { describe, expect, it, vi } from "vitest";
 import { defineComponent } from "vue";
 import {
+  createAuthComponent,
   createAuthDirective,
   createCopyDirective,
   longpress,
@@ -10,6 +11,20 @@ import {
 } from "../src";
 
 describe("@farfarfun-ui/directives", () => {
+  it("createAuthComponent conditionally renders default slot", () => {
+    const Auth = createAuthComponent(v => v === "btn.allow");
+    const w1 = mount(Auth, {
+      props: { value: "btn.allow" },
+      slots: { default: "<span>ok</span>" }
+    });
+    expect(w1.text()).toBe("ok");
+    const w2 = mount(Auth, {
+      props: { value: "btn.deny" },
+      slots: { default: "<span>no</span>" }
+    });
+    expect(w2.text()).toBe("");
+  });
+
   it("createAuthDirective removes unauthorized elements", () => {
     const auth = createAuthDirective(v => v === "btn.allow");
     const Comp = defineComponent({

@@ -9,7 +9,12 @@ import { longpress } from "./longpress";
 import { optimize } from "./optimize";
 import { Ripple, ripple } from "./ripple";
 
-export { createAuthDirective, type AuthChecker, type AuthValue } from "./auth";
+export {
+  createAuthComponent,
+  createAuthDirective,
+  type AuthChecker,
+  type AuthValue
+} from "./auth";
 export {
   copy,
   createCopyDirective,
