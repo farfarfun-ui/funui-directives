@@ -1,6 +1,6 @@
 {
   "name": "@farfarfun-ui/directives",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "private": false,
   "type": "module",
   "description": "Reusable Vue 3 directives (copy, longpress, optimize, ripple, auth) for farfarfun-ui",
@@ -65,7 +65,7 @@
     "vue": "^3.4.0"
   },
   "dependencies": {
-    "@farfarfun-ui/utils": "^0.1.6"
+    "@farfarfun-ui/utils": "^0.1.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
